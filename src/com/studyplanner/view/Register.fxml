@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+
+<!-- ============================================================
+     File: src/com/studyplanner/view/Register.fxml
+     PURPOSE: New user registration screen UI
+     ============================================================ -->
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.studyplanner.controller.RegisterController"
+           stylesheets="@../../resources/styles.css"
+           prefWidth="900" prefHeight="640">
+
+    <HBox>
+
+        <!-- ── LEFT PANEL ─────────────────────────────────────────────── -->
+        <VBox styleClass="left-panel" prefWidth="380" alignment="CENTER" spacing="20">
+            <padding><Insets top="60" bottom="60" left="40" right="40"/></padding>
+
+            <Label text="📚" style="-fx-font-size: 72px;"/>
+            <Label text="Smart Study Planner"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white; -fx-font-family: 'Georgia';"/>
+            <Label text="Start your journey today!"
+                   style="-fx-font-size: 13px; -fx-text-fill: rgba(255,255,255,0.8);"/>
+
+            <Separator style="-fx-background-color: rgba(255,255,255,0.3);" prefWidth="180"/>
+
+            <VBox spacing="14" alignment="CENTER">
+                <Label text="Join thousands of students" styleClass="feature-label"/>
+                <Label text="who plan smarter, not harder." styleClass="feature-label"/>
+            </VBox>
+        </VBox>
+
+        <!-- ── RIGHT PANEL: Registration Form ────────────────────────── -->
+        <VBox styleClass="right-panel" prefWidth="520" alignment="CENTER" spacing="14">
+            <padding><Insets top="50" bottom="50" left="55" right="55"/></padding>
+
+            <Label text="Create Account" styleClass="form-title"/>
+            <Label text="Fill in the details below to get started" styleClass="form-subtitle"/>
+
+            <!-- Full Name -->
+            <VBox spacing="4">
+                <Label text="Full Name" styleClass="field-label"/>
+                <TextField fx:id="fullNameField"
+                           promptText="e.g. Rahul Sharma"
+                           styleClass="text-field-custom"/>
+            </VBox>
+
+            <!-- Username -->
+            <VBox spacing="4">
+                <Label text="Username" styleClass="field-label"/>
+                <TextField fx:id="usernameField"
+                           promptText="Choose a unique username"
+                           styleClass="text-field-custom"/>
+            </VBox>
+
+            <!-- Email -->
+            <VBox spacing="4">
+                <Label text="Email Address" styleClass="field-label"/>
+                <TextField fx:id="emailField"
+                           promptText="your@email.com"
+                           styleClass="text-field-custom"/>
+            </VBox>
+
+            <!-- Password -->
+            <VBox spacing="4">
+                <Label text="Password" styleClass="field-label"/>
+                <PasswordField fx:id="passwordField"
+                               promptText="Minimum 6 characters"
+                               styleClass="text-field-custom"/>
+            </VBox>
+
+            <!-- Confirm Password -->
+            <VBox spacing="4">
+                <Label text="Confirm Password" styleClass="field-label"/>
+                <PasswordField fx:id="confirmPasswordField"
+                               promptText="Re-enter your password"
+                               styleClass="text-field-custom"/>
+            </VBox>
+
+            <!-- Error / Success message -->
+            <Label fx:id="messageLabel"
+                   text=""
+                   styleClass="error-label"
+                   wrapText="true"/>
+
+            <!-- Register Button -->
+            <Button fx:id="registerButton"
+                    text="CREATE ACCOUNT"
+                    onAction="#handleRegister"
+                    styleClass="primary-button"
+                    prefWidth="380" prefHeight="44"/>
+
+            <!-- Back to Login -->
+            <HBox alignment="CENTER" spacing="5">
+                <Label text="Already have an account?" styleClass="link-text"/>
+                <Button text="Login here"
+                        onAction="#goToLogin"
+                        styleClass="link-button"/>
+            </HBox>
+
+        </VBox>
+    </HBox>
+</StackPane>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<!-- ============================================================
+     File: src/com/studyplanner/view/Deadlines.fxml
+     PURPOSE: Shows all upcoming + overdue deadlines.
+              Overdue tasks are highlighted in red.
+     ============================================================ -->
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.studyplanner.controller.DeadlineController"
+      spacing="20"
+      style="-fx-background-color: #f0f4ff; -fx-padding: 30;">
+
+    <!-- Header -->
+    <VBox spacing="4">
+        <Label text="📅 Deadlines"
+               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1a1a2e; -fx-font-family: Georgia;"/>
+        <Label text="All upcoming and overdue deadlines at a glance"
+               style="-fx-text-fill: #888; -fx-font-size: 13px;"/>
+    </VBox>
+
+    <!-- Legend -->
+    <HBox spacing="24" alignment="CENTER_LEFT">
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Label text="■" style="-fx-text-fill: #ffebee; -fx-font-size: 18px;"/>
+            <Label text="Overdue" style="-fx-text-fill: #c62828; -fx-font-weight: bold;"/>
+        </HBox>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Label text="■" style="-fx-text-fill: #fff8e1; -fx-font-size: 18px;"/>
+            <Label text="Due Today" style="-fx-text-fill: #e65100; -fx-font-weight: bold;"/>
+        </HBox>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Label text="■" style="-fx-text-fill: white; -fx-font-size: 18px;"/>
+            <Label text="Upcoming" style="-fx-text-fill: #333;"/>
+        </HBox>
+    </HBox>
+
+    <!-- Overdue Tasks Section -->
+    <VBox styleClass="card" spacing="10">
+        <Label text="🔴 Overdue Tasks"
+               style="-fx-font-weight: bold; -fx-font-size: 15px; -fx-text-fill: #c62828;"/>
+        <TableView fx:id="overdueTable" prefHeight="180" styleClass="table-view">
+            <columns>
+                <TableColumn fx:id="ov_colTitle"    text="Task Title"   prefWidth="250"/>
+                <TableColumn fx:id="ov_colSubject"  text="Subject"      prefWidth="140"/>
+                <TableColumn fx:id="ov_colDeadline" text="Was Due"      prefWidth="160"/>
+                <TableColumn fx:id="ov_colPriority" text="Priority"     prefWidth="90"/>
+                <TableColumn fx:id="ov_colStatus"   text="Status"       prefWidth="110"/>
+            </columns>
+            <placeholder>
+                <Label text="✅ No overdue tasks! Great job!" style="-fx-text-fill: #2e7d32;"/>
+            </placeholder>
+        </TableView>
+    </VBox>
+
+    <!-- Upcoming Tasks Section -->
+    <VBox styleClass="card" spacing="10" VBox.vgrow="ALWAYS">
+        <Label text="🟡 All Upcoming Deadlines"
+               style="-fx-font-weight: bold; -fx-font-size: 15px; -fx-text-fill: #333;"/>
+        <TableView fx:id="upcomingTable" VBox.vgrow="ALWAYS" styleClass="table-view">
+            <columns>
+                <TableColumn fx:id="up_colTitle"    text="Task Title"   prefWidth="250"/>
+                <TableColumn fx:id="up_colSubject"  text="Subject"      prefWidth="140"/>
+                <TableColumn fx:id="up_colDeadline" text="Deadline"     prefWidth="160"/>
+                <TableColumn fx:id="up_colPriority" text="Priority"     prefWidth="90"/>
+                <TableColumn fx:id="up_colDaysLeft" text="Days Left"    prefWidth="100"/>
+                <TableColumn fx:id="up_colStatus"   text="Status"       prefWidth="110"/>
+            </columns>
+            <placeholder>
+                <Label text="No upcoming tasks. Add tasks in Task Manager." style="-fx-text-fill: #aaa;"/>
+            </placeholder>
+        </TableView>
+    </VBox>
+
+</VBox>

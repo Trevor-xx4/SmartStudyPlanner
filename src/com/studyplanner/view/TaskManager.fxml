@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+
+<!-- ============================================================
+     File: src/com/studyplanner/view/TaskManager.fxml
+     PURPOSE: Task Manager — Add, Edit, Delete tasks.
+     Loaded inside Dashboard's contentArea.
+     ============================================================ -->
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.studyplanner.controller.TaskManagerController"
+      spacing="20"
+      style="-fx-background-color: #f0f4ff; -fx-padding: 30;">
+
+    <!-- ── Header ───────────────────────────────────────────────── -->
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <VBox spacing="4">
+            <Label text="📝 Task Manager"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1a1a2e; -fx-font-family: Georgia;"/>
+            <Label text="Add, edit, and manage your study tasks"
+                   style="-fx-text-fill: #888; -fx-font-size: 13px;"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <!-- Add New Task button — shows the form panel -->
+        <Button text="＋  Add New Task"
+                onAction="#showAddTaskForm"
+                styleClass="primary-button"
+                prefHeight="38"/>
+    </HBox>
+
+    <!-- ══════════════════════════════════════════════════════════
+         ADD / EDIT TASK FORM (hidden by default)
+         Shown when Add button is clicked
+         ══════════════════════════════════════════════════════════ -->
+    <VBox fx:id="taskFormPane"
+          styleClass="card"
+          spacing="14"
+          visible="false"
+          managed="false">
+
+        <Label text="New Task Details"
+               style="-fx-font-weight: bold; -fx-font-size: 15px; -fx-text-fill: #333;"/>
+
+        <!-- Row 1: Title + Subject -->
+        <HBox spacing="16">
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Task Title *" styleClass="field-label"/>
+                <TextField fx:id="taskTitleField"
+                           promptText="e.g. Complete Chapter 5 exercises"
+                           styleClass="text-field-custom"/>
+            </VBox>
+            <VBox spacing="5" prefWidth="200">
+                <Label text="Subject" styleClass="field-label"/>
+                <!-- ComboBox populated by controller from database -->
+                <ComboBox fx:id="subjectComboBox"
+                          promptText="Select subject"
+                          prefWidth="200"
+                          style="-fx-background-color: #f0f4ff; -fx-border-color: #d0d8f0; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+            </VBox>
+        </HBox>
+
+        <!-- Row 2: Description -->
+        <VBox spacing="5">
+            <Label text="Description" styleClass="field-label"/>
+            <TextArea fx:id="taskDescField"
+                      promptText="Add notes or details about this task..."
+                      prefHeight="70"
+                      wrapText="true"
+                      style="-fx-background-color: #f0f4ff; -fx-border-color: #d0d8f0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 8;"/>
+        </VBox>
+
+        <!-- Row 3: Deadline + Priority + Status -->
+        <HBox spacing="16">
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Deadline Date *" styleClass="field-label"/>
+                <!-- DatePicker for selecting the deadline date -->
+                <DatePicker fx:id="deadlineDatePicker"
+                            promptText="Select date"
+                            style="-fx-background-color: #f0f4ff; -fx-border-color: #d0d8f0; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+            </VBox>
+            <VBox spacing="5" prefWidth="140">
+                <Label text="Deadline Time" styleClass="field-label"/>
+                <TextField fx:id="deadlineTimeField"
+                           promptText="HH:MM (e.g. 18:00)"
+                           styleClass="text-field-custom"/>
+            </VBox>
+            <VBox spacing="5" prefWidth="140">
+                <Label text="Priority" styleClass="field-label"/>
+                <ComboBox fx:id="priorityComboBox"
+                          prefWidth="140"
+                          style="-fx-background-color: #f0f4ff; -fx-border-color: #d0d8f0; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+            </VBox>
+            <VBox spacing="5" prefWidth="160">
+                <Label text="Status" styleClass="field-label"/>
+                <ComboBox fx:id="statusComboBox"
+                          prefWidth="160"
+                          style="-fx-background-color: #f0f4ff; -fx-border-color: #d0d8f0; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+            </VBox>
+        </HBox>
+
+        <!-- Error label + Buttons -->
+        <Label fx:id="formMessageLabel" text="" styleClass="error-label"/>
+        <HBox spacing="12">
+            <Button fx:id="saveTaskBtn"
+                    text="💾  Save Task"
+                    onAction="#saveTask"
+                    styleClass="primary-button"
+                    prefHeight="38" prefWidth="140"/>
+            <Button text="✖  Cancel"
+                    onAction="#hideTaskForm"
+                    prefHeight="38" prefWidth="100"
+                    style="-fx-background-color: #eee; -fx-background-radius: 8; -fx-cursor: hand;"/>
+        </HBox>
+    </VBox>
+
+    <!-- ══════════════════════════════════════════════════════════
+         TASKS TABLE
+         ══════════════════════════════════════════════════════════ -->
+    <VBox styleClass="card" spacing="12" VBox.vgrow="ALWAYS">
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="All Tasks" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <!-- Filter by status -->
+            <ComboBox fx:id="filterComboBox"
+                      promptText="Filter by status"
+                      onAction="#filterTasks"
+                      prefWidth="160"/>
+        </HBox>
+
+        <!-- TableView — columns bound to Task model fields -->
+        <TableView fx:id="tasksTable" VBox.vgrow="ALWAYS" styleClass="table-view">
+            <columns>
+                <TableColumn fx:id="colTitle"       text="Title"      prefWidth="220"/>
+                <TableColumn fx:id="colSubject"     text="Subject"    prefWidth="120"/>
+                <TableColumn fx:id="colDeadline"    text="Deadline"   prefWidth="150"/>
+                <TableColumn fx:id="colPriority"    text="Priority"   prefWidth="90"/>
+                <TableColumn fx:id="colStatus"      text="Status"     prefWidth="110"/>
+                <TableColumn fx:id="colActions"     text="Actions"    prefWidth="130"/>
+            </columns>
+            <placeholder>
+                <Label text="No tasks yet. Click '+ Add New Task' to get started!"
+                       style="-fx-text-fill: #aaa;"/>
+            </placeholder>
+        </TableView>
+    </VBox>
+
+</VBox>

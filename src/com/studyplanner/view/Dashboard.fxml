@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+
+<!-- ============================================================
+     File: src/com/studyplanner/view/Dashboard.fxml
+     PURPOSE: Main dashboard with sidebar navigation.
+     The center area changes when sidebar buttons are clicked.
+     ============================================================ -->
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.studyplanner.controller.DashboardController"
+            stylesheets="@../../resources/styles.css"
+            prefWidth="1100" prefHeight="680">
+
+    <!-- ══════════════════════════════════════════════════════════
+         LEFT: Sidebar Navigation
+         ══════════════════════════════════════════════════════════ -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="220" spacing="4">
+            <padding><Insets top="30" bottom="20" left="0" right="0"/></padding>
+
+            <!-- App Logo & Name -->
+            <VBox alignment="CENTER" spacing="6">
+                <padding><Insets bottom="24"/></padding>
+                <Label text="📚" style="-fx-font-size: 36px;"/>
+                <Label text="Study Planner"
+                       style="-fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+                <!-- Welcome message — controller sets this text -->
+                <Label fx:id="welcomeLabel"
+                       text="Welcome!"
+                       style="-fx-text-fill: rgba(255,255,255,0.6); -fx-font-size: 12px;"/>
+            </VBox>
+
+            <Separator style="-fx-background-color: rgba(255,255,255,0.15);"/>
+
+            <!-- Navigation Buttons -->
+            <!-- onAction="#showDashboard" calls showDashboard() in controller -->
+            <Button fx:id="btnDashboard"
+                    text="🏠  Dashboard"
+                    onAction="#showDashboard"
+                    styleClass="sidebar-btn, sidebar-btn-active"/>
+
+            <Button fx:id="btnTasks"
+                    text="📝  My Tasks"
+                    onAction="#showTasks"
+                    styleClass="sidebar-btn"/>
+
+            <Button fx:id="btnProgress"
+                    text="📊  Progress"
+                    onAction="#showProgress"
+                    styleClass="sidebar-btn"/>
+
+            <Button fx:id="btnDeadlines"
+                    text="📅  Deadlines"
+                    onAction="#showDeadlines"
+                    styleClass="sidebar-btn"/>
+
+            <Button fx:id="btnSubjects"
+                    text="📖  Subjects"
+                    onAction="#showSubjects"
+                    styleClass="sidebar-btn"/>
+
+            <!-- Spacer pushes Logout to the bottom -->
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Separator style="-fx-background-color: rgba(255,255,255,0.15);"/>
+
+            <!-- Logout Button -->
+            <Button text="🚪  Logout"
+                    onAction="#handleLogout"
+                    styleClass="sidebar-btn"
+                    style="-fx-text-fill: #ff6b6b;"/>
+        </VBox>
+    </left>
+
+    <!-- ══════════════════════════════════════════════════════════
+         CENTER: Dynamic Content Area
+         The controller swaps content here using setCenter()
+         ══════════════════════════════════════════════════════════ -->
+    <center>
+        <!-- fx:id="contentArea" lets controller swap content here -->
+        <StackPane fx:id="contentArea"
+                   style="-fx-background-color: #f0f4ff; -fx-padding: 30;">
+
+            <!-- Default content: Overview pane shown on launch -->
+            <VBox spacing="24" alignment="TOP_LEFT">
+
+                <!-- Page Header -->
+                <VBox spacing="4">
+                    <Label text="Dashboard Overview"
+                           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1a1a2e; -fx-font-family: Georgia;"/>
+                    <Label fx:id="dateLabel"
+                           text="Today, Loading..."
+                           style="-fx-text-fill: #888; -fx-font-size: 13px;"/>
+                </VBox>
+
+                <!-- ── Stat Cards Row ─────────────────────────────────────── -->
+                <HBox spacing="16">
+
+                    <!-- Card 1: Total Tasks -->
+                    <VBox styleClass="card" prefWidth="170" spacing="8">
+                        <Label text="Total Tasks" styleClass="card-title"/>
+                        <Label fx:id="totalTasksLabel" text="0" styleClass="card-value"/>
+                        <Label text="in your planner" style="-fx-text-fill: #aaa; -fx-font-size: 11px;"/>
+                    </VBox>
+
+                    <!-- Card 2: Completed -->
+                    <VBox styleClass="card" prefWidth="170" spacing="8">
+                        <Label text="Completed" styleClass="card-title"/>
+                        <Label fx:id="completedTasksLabel" text="0"
+                               styleClass="card-value"
+                               style="-fx-text-fill: #2e7d32;"/>
+                        <Label text="tasks done ✅" style="-fx-text-fill: #aaa; -fx-font-size: 11px;"/>
+                    </VBox>
+
+                    <!-- Card 3: Pending -->
+                    <VBox styleClass="card" prefWidth="170" spacing="8">
+                        <Label text="Pending" styleClass="card-title"/>
+                        <Label fx:id="pendingTasksLabel" text="0"
+                               styleClass="card-value"
+                               style="-fx-text-fill: #e65100;"/>
+                        <Label text="tasks remaining" style="-fx-text-fill: #aaa; -fx-font-size: 11px;"/>
+                    </VBox>
+
+                    <!-- Card 4: Overdue -->
+                    <VBox styleClass="card" prefWidth="170" spacing="8">
+                        <Label text="Overdue" styleClass="card-title"/>
+                        <Label fx:id="overdueTasksLabel" text="0"
+                               styleClass="card-value"
+                               style="-fx-text-fill: #c62828;"/>
+                        <Label text="need attention ⚠️" style="-fx-text-fill: #aaa; -fx-font-size: 11px;"/>
+                    </VBox>
+
+                </HBox>
+
+                <!-- ── Overall Progress Bar ──────────────────────────────── -->
+                <VBox styleClass="card" spacing="12">
+                    <HBox>
+                        <Label text="Overall Study Progress"
+                               style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #333;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="overallProgressLabel"
+                               text="0%"
+                               style="-fx-font-weight: bold; -fx-text-fill: #2d5be3; -fx-font-size: 14px;"/>
+                    </HBox>
+                    <!-- JavaFX ProgressBar — value set by controller (0.0 to 1.0) -->
+                    <ProgressBar fx:id="overallProgressBar"
+                                 progress="0"
+                                 prefWidth="700"
+                                 prefHeight="18"
+                                 styleClass="progress-bar"/>
+                </VBox>
+
+                <!-- ── Today's Tasks List ────────────────────────────────── -->
+                <VBox styleClass="card" spacing="12">
+                    <Label text="📌 Today's Tasks"
+                           style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #333;"/>
+
+                    <!-- ListView shows today's tasks — populated by controller -->
+                    <ListView fx:id="todayTasksList"
+                              prefHeight="160"
+                              style="-fx-border-color: transparent;"/>
+                </VBox>
+
+            </VBox>
+        </StackPane>
+    </center>
+
+</BorderPane>
